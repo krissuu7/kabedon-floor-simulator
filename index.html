@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>💥床ドンシミュレーター</title>
+    <title>💥 Symulator przygwożdżenia do podłogi</title>
     <style>
         :root { --panel-width: 300px; }
         body { margin: 0; font-family: 'Helvetica Neue', Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif; background: #ffffff; overflow: hidden; }
         
-        /* 1. スマホ表示時の設定パネルスクロール・余白の最適化 */
+        /* 1. Optymalizacja przewijania i odstępów panelu ustawień na telefonach */
         #ui-panel {
             position: absolute; 
             top: 10px; 
             left: 10px; 
             width: var(--panel-width);
             max-height: calc(100vh - 20px);
-            max-height: calc(100dvh - 20px); /* 可変ビューポート対応 */
+            max-height: calc(100dvh - 20px); /* Obsługa dynamicznego obszaru widoku */
             background: rgba(255, 255, 255, 0.95); 
             padding: 15px; 
             padding-bottom: 40px; 
@@ -45,7 +45,7 @@
             .input-group { padding: 8px; margin-bottom: 5px; }
         }
 
-        /* 2. パネル折りたたみ（「閉じる」押下）時の背景枠固定の解消 */
+        /* 2. Usunięcie ograniczenia rozmiaru tła po zwinięciu panelu */
         #ui-panel.collapsed {
             max-height: none !important;
             padding: 10px 15px !important;
@@ -55,11 +55,11 @@
         }
 
         @media screen and (max-width: 480px) { 
-            /* スマホ表示で閉じた場合、右端の固定を解除してタイトルサイズへ収める */
+            /* Na telefonie po zwinięciu panel dopasowuje szerokość do tytułu */
             #ui-panel.collapsed { right: auto; }
         }
 
-        /* ヘッダーをパネル上部に固定（スクロールしても上に張り付く） */
+        /* Nagłówek pozostaje przypięty u góry panelu podczas przewijania */
         .panel-header { 
             display: flex; 
             justify-content: space-between; 
@@ -68,7 +68,7 @@
             user-select: none; 
             gap: 10px; 
             position: sticky; /* Nagłówek przypięty podczas przewijania panelu */
-            top: -15px;       /* padding 分を相殺 */
+            top: -15px;       /* Kompensacja wewnętrznego odstępu */
             background: rgba(255, 255, 255, 0.95);
             padding: 10px 0;
             margin: -15px -15px 10px -15px;
@@ -85,7 +85,7 @@
             background: #eee; 
             padding: 4px 10px; 
             border-radius: 10px; 
-            white-space: nowrap; /* テキストの意図しない改行を防止 */
+            white-space: nowrap; /* Zapobiega niezamierzonemu zawijaniu tekstu */
         }
 
         .app-title { 
@@ -179,64 +179,64 @@
 
 <div id="ui-panel">
     <div class="panel-header" onclick="togglePanel()">
-        <h1 class="app-title">💥床ドンシミュレーター</h1>
-        <span id="toggle-text">閉じる</span>
+        <h1 class="app-title">💥 Symulator przygwożdżenia do podłogi</h1>
+        <span id="toggle-text">Zwiń</span>
     </div>
 
     <div id="ui-content">
-        <p class="app-description">性別と身長から床ドンをシミュレーションします。</p>
+        <p class="app-description">Zasymuluj scenę przygwożdżenia do podłogi na podstawie płci i wzrostu dwóch osób.</p>
         
         <div class="input-group group-a">
-            <div class="section-header"><strong>A (下)</strong></div>
+            <div class="section-header"><strong>A (na dole)</strong></div>
             <div class="input-row">
-                <div class="input-item"><span class="hint">名前</span><input type="text" id="nameA" placeholder="名前A" oninput="updateScene()"></div>
-                <div class="input-item" style="flex: 0.6;"><span class="hint">性別</span><select id="genderA" onchange="updateScene()"><option value="male">男</option><option value="female" selected>女</option></select></div>
+                <div class="input-item"><span class="hint">Imię</span><input type="text" id="nameA" placeholder="Osoba A" oninput="updateScene()"></div>
+                <div class="input-item" style="flex: 0.6;"><span class="hint">Płeć</span><select id="genderA" onchange="updateScene()"><option value="male">Mężczyzna</option><option value="female" selected>Kobieta</option></select></div>
             </div>
             <div class="input-row">
-                <div class="input-item"><span class="hint">身長 (cm)</span><input type="number" id="heightA" value="158.0" step="0.1" oninput="updateScene()"></div>
-                <div class="input-item" style="flex: 0.35;"><span class="hint">色</span><input type="color" id="colorA" class="color-picker" value="#ffcc99" oninput="updateScene()"></div>
+                <div class="input-item"><span class="hint">Wzrost (cm)</span><input type="number" id="heightA" value="158.0" step="0.1" oninput="updateScene()"></div>
+                <div class="input-item" style="flex: 0.35;"><span class="hint">Kolor</span><input type="color" id="colorA" class="color-picker" value="#ffcc99" oninput="updateScene()"></div>
             </div>
         </div>
 
         <div class="input-group group-b">
-            <div class="section-header"><strong>B (上・四つん這い)</strong></div>
+            <div class="section-header"><strong>B (na górze, na czworakach)</strong></div>
             <div class="input-row">
-                <div class="input-item"><span class="hint">名前</span><input type="text" id="nameB" placeholder="名前B" oninput="updateScene()"></div>
-                <div class="input-item" style="flex: 0.6;"><span class="hint">性別</span><select id="genderB" onchange="updateScene()"><option value="male" selected>男</option><option value="female">女</option></select></div>
+                <div class="input-item"><span class="hint">Imię</span><input type="text" id="nameB" placeholder="Osoba B" oninput="updateScene()"></div>
+                <div class="input-item" style="flex: 0.6;"><span class="hint">Płeć</span><select id="genderB" onchange="updateScene()"><option value="male" selected>Mężczyzna</option><option value="female">Kobieta</option></select></div>
             </div>
             <div class="input-row">
                 <div class="input-item"><span class="hint">身長 (cm)</span><input type="number" id="heightB" value="171.5" step="0.1" oninput="updateScene()"></div>
                 <div class="input-item" style="flex: 0.35;"><span class="hint">色</span><input type="color" id="colorB" class="color-picker" value="#ffad60" oninput="updateScene()"></div>
             </div>
             <div class="input-item" style="margin-top: 5px;">
-                <span class="hint">手の位置 (耳元 ↔ 肩先)</span>
+                <span class="hint">Położenie dłoni (przy uchu ↔ przy barku)</span>
                 <input type="range" id="armPos" min="-1.55" max="-1.2" step="0.01" value="-1.45" oninput="updateScene()">
             </div>
         </div>
 
         <div style="padding: 0 5px;">
-            <button class="switch-btn swap-btn" onclick="swapAB()">⇄ 上下（AとB）を入れ替える</button>
-            <button class="switch-btn" onclick="switchView()">🔄 視点を切り替える</button>
+            <button class="switch-btn swap-btn" onclick="swapAB()">⇄ Zamień osoby miejscami (A ↔ B)</button>
+            <button class="switch-btn" onclick="switchView()">🔄 Zmień perspektywę</button>
         </div>
         
         <div id="info-container">
             <div class="info-box" id="info"></div>
             <button class="share-btn" onclick="shareToX()">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>で結果をシェアする
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg> Udostępnij wynik
             </button>
             <div class="other-tools-link">
-                <p style="font-size: 10px; color: #888; margin-bottom: 8px;">こちらもチェック❣🤩</p>
-                <a href="https://qwertyaz111.github.io/my-site-hub/">ツール・シミュレーター一覧</a>
+                <p style="font-size: 10px; color: #888; margin-bottom: 8px;">Zobacz również! ❣🤩</p>
+                <a href="https://qwertyaz111.github.io/my-site-hub/">Lista narzędzi i symulatorów</a>
             </div>
             <div class="usage-notes">
-                スクショ投稿や加工、トレース等はご自由にお楽しみください。<br>
-                ※営利目的や商用利用はご遠慮ください。
+                Możesz swobodnie publikować, edytować i odrysowywać zrzuty ekranu.<br>
+                ※ Prosimy nie wykorzystywać projektu do celów zarobkowych ani komercyjnych.
             </div>
         </div>
     </div>
 </div>
 
-<div id="view-label">三人称視点</div>
+<div id="view-label">Widok z trzeciej osoby</div>
 <div class="crosshair" id="crosshair" style="display:none;"></div>
 <div id="canvas-container"></div>
 
@@ -268,14 +268,14 @@
         clock = new THREE.Clock();
         setupControls();
 
-        // 入力フォームからフォーカスが外れた際に、パネルのスクロール位置を上部へリセットする
+        // Po utracie fokusu przez pole formularza przewiń panel ustawień na samą górę
         document.querySelectorAll('#ui-panel input, #ui-panel select').forEach(element => {
             element.addEventListener('blur', () => {
                 const panel = document.getElementById('ui-panel');
                 if (panel) {
                     panel.scrollTop = 0;
                 }
-                // iOS Safari等の画面全体のズレ防止策
+                // Zapobieganie przesunięciu całej strony m.in. w Safari na iOS
                 window.scrollTo(0, 0);
             });
         });
@@ -290,7 +290,7 @@
             const panel = document.getElementById('ui-panel');
             const text = document.getElementById('toggle-text');
             panel.classList.toggle('collapsed');
-            text.innerText = panel.classList.contains('collapsed') ? '開く' : '閉じる';
+            text.innerText = panel.classList.contains('collapsed') ? 'Rozwiń' : 'Zwiń';
         };
 
         updateScene();
@@ -461,20 +461,20 @@
 
         if(currentView !== '3rd') {
             const myName = (currentView === 'A') ? nA_clean : nB_clean;
-            document.getElementById('view-label').innerText = `${myName} の視点`;
+            document.getElementById('view-label').innerText = `Perspektywa: ${myName}`;
             if(currentView === 'A') { personA.headParts.visible = false; personA.nameTag.visible = false; }
             if(currentView === 'B') { personB.headParts.visible = false; personB.nameTag.visible = false; }
         }
 
         document.getElementById('info').innerHTML = `
-            <div class="info-row"><span class="info-label">📏 身長差</span><span class="info-value">${Math.abs(hA-hB).toFixed(1)}<span class="unit">cm</span></span></div>
+            <div class="info-row"><span class="info-label">📏 Różnica wzrostu</span><span class="info-value">${Math.abs(hA-hB).toFixed(1)}<span class="unit">cm</span></span></div>
         `;
     }
 
     function animate() {
         requestAnimationFrame(animate);
         
-        // ふたりの胴体の中心を計算（世界座標ベース）
+        // Oblicz środek między tułowiami obu postaci (współrzędne świata)
         const torsoAWorldPos = new THREE.Vector3(0, personA.userData.legH + personA.userData.torsoH * 0.5, 0).applyMatrix4(personA.matrixWorld);
         const torsoBWorldPos = new THREE.Vector3(0, personB.userData.legH + personB.userData.torsoH * 0.5, 0).applyMatrix4(personB.matrixWorld);
         const centerPos = new THREE.Vector3().addVectors(torsoAWorldPos, torsoBWorldPos).multiplyScalar(0.5);
@@ -575,7 +575,7 @@
         const myName = (currentView === 'A') ? nA_clean : nB_clean;
 
         if (currentView === '3rd') {
-            document.getElementById('view-label').innerText = '三人称視点';
+            document.getElementById('view-label').innerText = 'Widok z trzeciej osoby';
         } else {
             document.getElementById('view-label').innerText = `${myName} の視点`;
         }
@@ -602,7 +602,7 @@
         const nB = document.getElementById('nameB').value || 'B';
         const hA = parseFloat(document.getElementById('heightA').value) || 158.0;
         const hB = parseFloat(document.getElementById('heightB').value) || 171.5;
-        const text = `${nA}(${hA.toFixed(1)}cm)と${nB}(${hB.toFixed(1)}cm)の床ドンシチュエーション！\n#床ドンシミュレーター\n`;
+        const text = `Scena przygwożdżenia do podłogi: ${nA} (${hA.toFixed(1)} cm) i ${nB} (${hB.toFixed(1)} cm)!\n#SymulatorPrzygwożdżenia\n`;
         window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(window.location.href)}`, '_blank');
     }
 
