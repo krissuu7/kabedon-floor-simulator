@@ -155,7 +155,7 @@
         .info-value { font-weight: 800; font-size: 18px; color: #2c3e50; font-variant-numeric: tabular-nums; }
         .unit { font-size: 11px; margin-left: 3px; color: #7f8c8d; font-weight: normal; }
         
-        /* 視点ラベルの位置調整 */
+        /* Dostosowanie położenia etykiety perspektywy */
         #view-label { 
             position: absolute; 
             bottom: 20px; 
@@ -206,7 +206,7 @@
             </div>
             <div class="input-row">
                 <div class="input-item"><span class="hint">身長 (cm)</span><input type="number" id="heightB" value="171.5" step="0.1" oninput="updateScene()"></div>
-                <div class="input-item" style="flex: 0.35;"><span class="hint">色</span><input type="color" id="colorB" class="color-picker" value="#ffad60" oninput="updateScene()"></div>
+                <div class="input-item" style="flex: 0.35;"><span class="hint">Kolor</span><input type="color" id="colorB" class="color-picker" value="#ffad60" oninput="updateScene()"></div>
             </div>
             <div class="input-item" style="margin-top: 5px;">
                 <span class="hint">Położenie dłoni (przy uchu ↔ przy barku)</span>
@@ -577,7 +577,7 @@
         if (currentView === '3rd') {
             document.getElementById('view-label').innerText = 'Widok z trzeciej osoby';
         } else {
-            document.getElementById('view-label').innerText = `${myName} の視点`;
+            document.getElementById('view-label').innerText = `Perspektywa: ${myName}`;
         }
 
         document.getElementById('crosshair').style.display = currentView === '3rd' ? 'none' : 'block';
